@@ -1,0 +1,58 @@
+name: 🧪 Rapport de test / Test report
+description: Dis-nous comment IA Code marche sur ton téléphone. / Tell us how IA Code works on your phone.
+title: "[Test] "
+labels: ["test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de tester IA Code ! 🙏 / Thanks for testing IA Code!
+        🔒 **Ne colle jamais ta clé API ni un mot de passe ici. / Never paste your API key or a password here.**
+  - type: input
+    id: telephone
+    attributes:
+      label: Téléphone et version d'Android / Phone and Android version
+      placeholder: "ex. Samsung Galaxy A54, Android 14"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version d'IA Code et de Termux / IA Code and Termux versions
+      placeholder: "ex. IA Code 0.1.4, Termux 0.118.3 (F-Droid)"
+  - type: dropdown
+    id: resultat
+    attributes:
+      label: Résultat / Result
+      options:
+        - "✅ Tout marche / Everything works"
+        - "⚠️ Marche en partie / Partly works"
+        - "❌ Ne marche pas / Does not work"
+    validations:
+      required: true
+  - type: dropdown
+    id: etape
+    attributes:
+      label: Où ça bloque ? / Where does it fail?
+      options:
+        - "Rien, tout va bien / Nothing"
+        - "Autorisation Termux / Termux permission"
+        - "Réglage allow-external-apps"
+        - "Outils de base / Basic tools"
+        - "Installation de Claude Code"
+        - "Clé API / API key"
+        - "Contrôle final / Final check"
+        - "Discussion / Chat"
+        - "Voix / Voice"
+        - "Contrôle du téléphone / Phone control"
+        - "Autre / Other"
+  - type: textarea
+    id: details
+    attributes:
+      label: Détails / Details
+      description: Ce qui s'est passé, le message d'erreur, une capture d'écran (sans information privée). / What happened, the error message, a screenshot (no private info).
+  - type: textarea
+    id: idees
+    attributes:
+      label: Idées / Ideas
+      description: Ce qui n'est pas clair, ce que tu aimerais avoir. / Anything unclear or missing.

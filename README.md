@@ -17,6 +17,8 @@ directement dans **Termux**, avec **Claude Code**, l'outil officiel d'Anthropic.
 
 **[📥 Télécharger l'APK](../../releases/latest)** · **[💙 Faire un don](#-soutenir-ia-code)** · **[🇬🇧 English](#-english)**
 
+🧪 **On cherche des testeurs !** Essaie IA Code sur ton téléphone et [dis-nous si ça marche](https://github.com/ZorrigAPK/IA-Code/discussions/1).
+
 </div>
 
 > [!NOTE]
