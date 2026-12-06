@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IA Code</string>
+    <string name="acc_description">WARNING: very broad access. Lets the IA Code assistant, when you ask it, read everything shown on screen (what it reads is sent to Anthropic’s AI through your API key), open apps, tap, scroll and type. It must ask before sending a message, calling, deleting or changing a setting; it refuses password fields and does nothing while the phone is locked. Only turn it on for your own phone. IA Code is not affiliated with Anthropic.</string>
+    <string name="acc_resume">The IA Code assistant uses your phone when you ask it (screen access)</string>
+    <string name="canal_travail">IA Code is working</string>
+    <string name="canal_fin">IA Code is done</string>
+    <string name="travail_titre">IA Code is working…</string>
+    <string name="travail_texte">You can leave the app, you will be notified when it is done.</string>
+    <string name="fin_titre">IA Code is done</string>
+    <string name="fin_texte">Tap to see the answer.</string>
+</resources>

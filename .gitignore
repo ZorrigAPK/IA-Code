@@ -1,0 +1,17 @@
+# Jamais publié
+RAPPORT-*.md
+*.keystore
+*.jks
+keystore.properties
+local.properties
+.env*
+
+# Généré ou téléchargé au build
+build/
+.gradle/
+.kotlin/
+android/app/src/main/assets/iacode/
+android/app/src/main/assets/licences/
+android/app/libs/*.aar
+graphify-out/
+*.apk

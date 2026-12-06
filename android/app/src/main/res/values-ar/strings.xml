@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IA Code</string>
+    <string name="acc_description">تنبيه: صلاحيات واسعة جدًا. يسمح لمساعد IA Code، عندما تطلب منه، بقراءة كل ما يظهر على الشاشة (ما يقرؤه يُرسَل إلى ذكاء Anthropic الاصطناعي عبر مفتاح API الخاص بك)، وفتح التطبيقات واللمس والتمرير والكتابة. يجب أن يسألك قبل إرسال رسالة أو الاتصال أو الحذف أو تغيير إعداد؛ ويرفض حقول كلمات المرور ولا يعمل والهاتف مقفل. فعّله فقط على هاتفك أنت. IA Code غير تابع لـ Anthropic.</string>
+    <string name="acc_resume">مساعد IA Code يستخدم هاتفك عندما تطلب منه (الوصول إلى الشاشة)</string>
+    <string name="canal_travail">IA Code يعمل</string>
+    <string name="canal_fin">انتهى IA Code</string>
+    <string name="travail_titre">IA Code يعمل…</string>
+    <string name="travail_texte">يمكنك مغادرة التطبيق، وسيصلك إشعار عند الانتهاء.</string>
+    <string name="fin_titre">انتهى IA Code</string>
+    <string name="fin_texte">المس لرؤية الرد.</string>
+</resources>

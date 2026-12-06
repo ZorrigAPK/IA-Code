@@ -1,0 +1,39 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Lanceur IA Code pour Claude Code OFFICIEL (Anthropic) sur Termux.
+# - le programme vient uniquement du paquet officiel @anthropic-ai/claude-code-linux-arm64,
+#   installé par l'utilisateur lui-même (bouton de l'assistant) et jamais modifié ;
+# - ce lanceur ne fait que préparer l'environnement Linux (glibc) et un relais réseau local ;
+# - "claude update" le met à jour depuis npm (paquet officiel).
+# IA Code n'est pas affilié à Anthropic.
+PKG="@anthropic-ai/claude-code-linux-arm64"
+BIN="$PREFIX/lib/node_modules/$PKG/claude"
+DIR="$HOME/.iacode-lanceur"
+PORT=41080
+
+if [ "$1" = "update" ]; then
+  exec npm install -g --force "$PKG@latest"
+fi
+
+if [ ! -x "$BIN" ]; then
+  echo "Claude Code n'est pas installé. Ouvre IA Code pour l'installer (paquet officiel d'Anthropic)." >&2
+  exit 1
+fi
+
+# Relais local (le programme officiel ne sait pas résoudre les noms sur Android)
+if ! (exec 3<>/dev/tcp/127.0.0.1/$PORT) 2>/dev/null; then
+  nohup node "$DIR/proxy.cjs" "$PORT" "$DIR/proxy.pid" >/dev/null 2>&1 &
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    (exec 3<>/dev/tcp/127.0.0.1/$PORT) 2>/dev/null && break
+    sleep 0.2
+  done
+fi
+
+export HTTPS_PROXY="http://127.0.0.1:$PORT" HTTP_PROXY="http://127.0.0.1:$PORT" NO_PROXY="localhost,127.0.0.1"
+export DISABLE_AUTOUPDATER=1
+# Même préparation que `grun` (glibc-runner), mais en gardant les arguments intacts.
+G="$PREFIX/glibc"
+unset LD_PRELOAD
+export PATH="$G/bin:$PATH" RUNNING_IN_GLIBC_RUNNER=true
+[ -f "$PREFIX/etc/glibc-runner.bashrc" ] && . "$PREFIX/etc/glibc-runner.bashrc"
+LDSO="$G/bin/ld.so"; [ -x "$LDSO" ] || LDSO=$(ls "$G"/lib/ld-linux-aarch64.so* 2>/dev/null | head -1)
+exec "$LDSO" "$BIN" "$@"

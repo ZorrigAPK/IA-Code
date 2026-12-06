@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<title>IA Code</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barre">
+  <button id="menu" class="bouton-icone" data-t-title="discussions" title="Discussions">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="marque"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg></span><span>IA Code</span></div>
+  <div class="actions">
+    <button id="mode-vocal" class="bouton-icone" data-t-title="modeVocal" title="Mode vocal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+    </button>
+    <button id="nouveau" class="bouton-icone" data-t-title="nouveau" title="Nouvelle discussion">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- tiroir : discussions + réglages -->
+<div id="voile" class="voile" hidden></div>
+<aside id="tiroir" class="tiroir" hidden>
+  <button id="t-nouveau" class="grand-bouton">＋ <span data-t="nouveau">Nouvelle discussion</span></button>
+  <h2 data-t="historique">Discussions</h2>
+  <ul id="liste" class="liste"></ul>
+  <div class="reglages">
+    <button id="ouvrir-parametres" class="grand-bouton">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span data-t="parametres">Paramètres</span>
+    </button>
+    <button id="eteindre" class="grand-bouton rouge">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+      <span data-t="eteindre">Éteindre</span>
+    </button>
+  </div>
+</aside>
+
+<!-- paramètres : couleur, langue, voix, clé API, contrôle du téléphone, discussion partagée, don -->
+<div id="voile-p" class="voile" hidden></div>
+<section id="parametres" class="parametres" hidden aria-labelledby="titre-p">
+  <div class="p-tete">
+    <h2 id="titre-p" data-t="parametres">Paramètres</h2>
+    <button id="fermer-parametres" class="bouton-icone" data-t-title="quitter" title="Fermer">✕</button>
+  </div>
+  <div class="p-corps">
+    <div class="p-groupe">
+      <span class="p-titre" data-t="couleur">Couleur de l’interface</span>
+      <div id="nuancier" class="nuancier" role="radiogroup"></div>
+      <label class="p-ligne"><span data-t="couleurPerso">Autre couleur</span><input id="couleur-perso" type="color" value="#2fc4b2"></label>
+    </div>
+    <label class="p-groupe"><span class="p-titre" data-t="langue">Langue</span>
+      <select id="langue">
+        <option value="auto" data-t="langueAuto">Langue du téléphone</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="tn">Tounsi</option>
+      </select>
+    </label>
+    <label class="p-groupe seulement-appli"><span class="p-titre" data-t="voixChoix">Voix</span>
+      <span class="ligne"><select id="choix-voix"></select><button id="essai-voix" class="petit" type="button" data-t="ecouter">Écouter</button></span>
+    </label>
+    <div class="p-groupe">
+      <button id="t-cle" class="grand-bouton seulement-appli">🔑 <span data-t="cleApi">Clé API Anthropic</span></button>
+      <button id="t-pilote" class="grand-bouton seulement-appli">📱 <span data-t="pilote">Contrôle du téléphone</span> <span id="pilote-etat" class="pilote-etat"></span></button>
+      <button id="t-importer" class="grand-bouton">📥 <span data-t="importer">Ouvrir une discussion partagée</span></button>
+      <input id="in-import" type="file" accept=".iacode,application/json,application/vnd.iacode+json,*/*" hidden>
+    </div>
+    <div id="bloc-don" class="p-groupe don" hidden>
+      <span class="p-titre" data-t="donTitre">Soutenir IA Code</span>
+      <p class="p-texte" data-t="donTexte">IA Code est gratuit. Si l’appli t’aide, tu peux faire un don au développeur.</p>
+      <img id="don-qr" class="don-qr" alt="QR code PayPal" hidden>
+      <a id="don-lien" class="grand-bouton principal" href="#" target="_blank" rel="noopener">💙 <span data-t="donBouton">Faire un don avec PayPal</span></a>
+    </div>
+    <p class="non-affilie" data-t="nonAffilie">IA Code n’est pas affilié à Anthropic. Il utilise Claude Code, installé par toi depuis la source officielle.</p>
+  </div>
+</section>
+
+<main id="fil" aria-live="polite">
+  <section id="accueil" class="accueil">
+    <div class="grand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg></div>
+    <h1 data-t="bonjour">Salut 👋</h1>
+    <p data-t="intro">Dis-moi ce que tu veux faire.</p>
+    <div class="idees">
+      <button class="idee" data-t="idee1">Qu'est-ce qui est installé sur mon téléphone ?</button>
+      <button class="idee" data-t="idee2">Trouve l'appareil branché en USB</button>
+      <button class="idee" data-t="idee3">Explique-moi ce que tu sais faire</button>
+    </div>
+  </section>
+</main>
+
+<div id="statut" class="statut" hidden><span class="point"></span><span id="statut-texte" data-t="travaille">IA Code travaille…</span></div>
+
+<div id="jointes" class="jointes" hidden></div>
+<div id="menu-joindre" class="menu-joindre" hidden>
+  <button id="j-photo">📷 <span data-t="prendrePhoto">Prendre une photo</span></button>
+  <button id="j-galerie">🖼️ <span data-t="choisirPhoto">Photo de la galerie</span></button>
+  <button id="j-fichier">📄 <span data-t="choisirFichier">Fichier</span></button>
+</div>
+<input id="in-photo" type="file" accept="image/*" capture="environment" hidden>
+<input id="in-galerie" type="file" accept="image/*" multiple hidden>
+<input id="in-fichier" type="file" multiple hidden>
+
+<form id="formulaire" class="saisie">
+  <button id="joindre" type="button" class="rond discret" data-t-title="joindre" title="Joindre">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+  </button>
+  <textarea id="texte" rows="1" dir="auto" data-t-placeholder="ecrire" placeholder="Écris ton message…" enterkeyhint="enter"></textarea>
+  <button id="micro" type="button" class="rond" data-t-title="parler" title="Parler">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+  </button>
+  <button id="envoyer" type="submit" class="rond" data-t-title="envoyer" title="Envoyer" hidden>➤</button>
+  <button id="stop" type="button" class="rond stop" data-t-title="stop" title="Arrêter" hidden>■</button>
+</form>
+<div id="connexion" class="connexion" hidden data-t="deconnecte">Connexion au téléphone…</div>
+<!-- mode vocal : je parle, l'assistant répond à voix haute, puis réécoute -->
+<div id="vocal" class="vocal" hidden>
+  <button id="vocal-quitter" class="bouton-icone vocal-quitter" data-t-title="quitter" title="Quitter">✕</button>
+  <div id="vocal-orbe" class="orbe" role="button" tabindex="0"><span></span></div>
+  <p id="vocal-etat" class="vocal-etat"></p>
+  <p id="vocal-texte" class="vocal-texte" dir="auto"></p>
+</div>
+<div id="toast" class="toast" hidden></div>
+<div id="eteint" class="eteint" hidden><div class="grand-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg></div><p data-t="eteintTexte">IA Code est éteint.</p></div>
+<script src="app.js"></script>
+</body>
+</html>

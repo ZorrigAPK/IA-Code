@@ -1,0 +1,8 @@
+// Lance le pont en local avec le faux assistant (jeton de test : jeton-de-test-0123456789)
+// Puis donne-lui une fausse clé : POST /api/cle {"cle":"sk-ant-test-..."} (aucune vraie clé n'est nécessaire)
+const path = require('path'), os = require('os')
+process.env.IACODE_CLAUDE = path.join(__dirname, 'faux-claude.js')
+process.env.IACODE_DOSSIER = path.join(os.tmpdir(), 'iacode-test')
+process.env.IACODE_TRAVAIL = os.tmpdir()
+process.argv.push('--port', '8766', '--jeton', 'jeton-de-test-0123456789')
+require('../termux/pont/pont.js')
