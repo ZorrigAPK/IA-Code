@@ -19,6 +19,14 @@ directement dans **Termux**, avec **Claude Code**, l'outil officiel d'Anthropic.
 
 🧪 **On cherche des testeurs !** Essaie IA Code sur ton téléphone et [dis-nous si ça marche](https://github.com/ZorrigAPK/IA-Code/discussions/1).
 
+### 🎬 Regarde IA Code en action (46 s)
+
+<a href="docs/IA-Code-demo.mp4"><img src="docs/apercu-demo.gif" width="260" alt="Démo : IA Code ouvre Chrome tout seul et explique une page GitHub"></a>
+
+**[▶️ Voir la vidéo complète](docs/IA-Code-demo.mp4)** · <sub>voix générée par IA</sub>
+
+⭐ **Si IA Code te plaît, laisse une étoile en haut de la page : ça aide énormément le projet !**
+
 </div>
 
 > [!NOTE]
