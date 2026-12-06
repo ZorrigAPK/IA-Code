@@ -1,5 +1,6 @@
 # Jamais publié
 RAPPORT-*.md
+PROMOTION.md
 *.keystore
 *.jks
 keystore.properties
