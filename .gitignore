@@ -16,3 +16,4 @@ android/app/src/main/assets/licences/
 android/app/libs/*.aar
 graphify-out/
 *.apk
+video/
